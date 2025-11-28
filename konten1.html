@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin</title>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            display: flex;
+        }
+
+        .boxSitebar {
+            width: 220px;
+            background-color: rgb(44, 62, 80);
+            color: white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 0px;
+            box-sizing: border-box;
+            position: fixed;
+        }
+
+        .boxProfil {
+            width: 100%;
+            height: 180px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.111);
+        }
+
+        .gambarProfil {
+            width: 80px;
+            height: 80px;
+            margin: 20px auto 10px auto;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid white;
+        }
+
+        .namaProfil {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .boxMenu {
+            margin-top: 20px;
+            width: 100%;
+            height: 500px;            
+        }
+
+        .listmenu {
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            margin: 0;
+            height: 50px;
+            /* background-color: coral; */
+            justify-content: center;
+            font-size: 15px;
+            padding-left: 20px;
+        }
+
+        .menuLogout {
+            width: 100%;
+            height: 70px;
+            border-top: 1px solid rgba(255, 255, 255, 0.111);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: red;
+        }
+
+        /* .menuDashboard {
+            background-color: #0080ff;
+        } */
+
+        .boxUtama {
+            flex-grow: 1;
+            /* padding-left: 20px; */
+            padding-top: 30px;
+            box-sizing: border-box;
+            width: calc(100% - 220px);
+            margin-left: 220px;
+        }
+        .boxHeader {
+            margin-bottom: 30px;
+            /* border-bottom: 1px solid rgba(0, 0, 0, 0.148); */
+            padding-left: 40px;
+        }
+        .judul {
+            margin: 0;
+            font-size: 46px;
+            margin-bottom: 10px;
+        }
+         .subjudul {
+            font-size: 14px;
+            color: gray;
+        }
+        
+        .boxContent {
+            width: 95%;
+            margin: 0 auto;
+        }
+
+        .boxarticle {
+            margin-bottom: 50px;
+            font-size: 18px;
+            line-height: 1.6;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.148);
+        }
+
+        .boxComment {
+            width: 100%;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.148);
+            padding-bottom: 20px;
+        }
+        .textComment {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        .boxcomment {
+            background-color: white;
+            padding: 15px 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            height: 120px;
+        }
+        .kontenAtas {
+            margin-bottom: 10px;
+            margin-top: 10px;
+        }
+        .namaComment {
+            font-weight: bold;
+            margin: 0;
+            margin-bottom: 5px;
+        }
+        .isiComment {
+            margin: 0;
+            margin-top: 15px;
+        }
+        .kontenBawah {
+            display: flex;
+            align-items: center;
+            margin-top: 30px;
+        }   
+        .like {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        .jumlahLike {
+            margin: 0;
+            margin-left: 5px;
+            margin-right: 20px;
+        }
+        .hapusComment {
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .boxTambahComment {
+            margin-top: 40px;
+            margin-bottom: 50px;
+        }
+        .inputComment {
+            width: 100%;
+            height: 200px;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+            resize: vertical;
+        }
+        .submitComment {
+            margin-top: 10px;
+            background-color: #0080ff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            float: right;
+        }
+        .menuDashboard, .menuHomepage , .menuMyPost , .menuLogout p {
+            cursor: pointer;
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="boxSitebar">
+        <div class="boxProfil">
+            <img src="img/sasuke.png" alt="Gambar Profil" class="gambarProfil">
+            <h3 class="namaProfil">Moch Miftahul</h3>
+        </div>
+        <div class="boxMenu">
+            <div class="menuDashboard listmenu">Dashboard</div>
+            <div class="menuHomepage listmenu">Homepage</div>
+            <div class="menuMyPost listmenu">My Post</div>
+        </div>
+        <div class="menuLogout">
+            <p>Logout</p>
+        </div>
+    </div>
+
+    <div class="boxUtama">
+        <div class="boxHeader">
+        <h2 class="judul">The Future Of Ai Technology</h2>
+        <tabel class="subjudul">
+            <td>
+                <tr>By Admin</tr>
+                <tr>Category : Technology</tr>
+                <tr>29 Nov 2025</tr>
+            </td>
+        </tabel>
+    </div>
+
+        <div class="boxContent">
+            <div class="boxarticle">
+                <p>
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Ut libero perferendis quaerat veritatis? Consequuntur sunt vel dolore! Dicta earum culpa quo commodi quasi corrupti iste nemo suscipit ipsa aut. Error!
+                    <br><br>
+                    Lorem ipsum, dolor sit amet consectetur adipisicing elit. Debitis officia dolor vitae nobis, illum pariatur saepe commodi, nostrum voluptates esse eius quod, reiciendis tenetur modi ratione eum excepturi quis vero?
+                    <br><br>
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Animi sed, explicabo soluta dolor delectus suscipit. Explicabo ut dicta odio quo vero quas facilis. Consectetur provident inventore, maiores nostrum totam impedit.
+                    <br><br>
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Ex officia inventore sed blanditiis tempore distinctio aliquam iure assumenda ullam, vero, porro aliquid cupiditate animi est necessitatibus dolorum repudiandae delectus sequi!
+                    Aliquam vel vitae dolorum animi nesciunt, odio laudantium magni culpa quo hic nam molestias dolores sed odit veniam, est harum! Ullam ex blanditiis porro nemo, corporis similique reprehenderit sunt assumenda!
+                    <br><br>
+                    Lorem ipsum dolor, sit amet consectetur adipisicing elit. Recusandae sint eos, explicabo inventore magnam dicta nihil cum ut, tempora, quia harum maxime. Iure sapiente fugiat vel distinctio dolores asperiores reiciendis.
+                </p>
+            </div>
+            <div class="boxComment">
+                <h2 class="textComment">Comments (3)</h2>
+
+                <div class="boxcomment" id="komen1">
+                    <div class="kontenAtas">
+                        <p class="namaComment">User1</p>
+                        <p class="isiComment">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quidem.</p>
+                    </div>
+                    <div class="kontenBawah">
+                        <img src="/img/hati hitam.png" alt="" class="like">
+                        <p class="jumlahLike">10</p>
+                        <button class="hapusComment">Delete</button>
+                    </div>
+                </div>
+
+                <div class="boxcomment" id="komen2">
+                    <div class="kontenAtas">
+                        <p class="namaComment">User1</p>
+                        <p class="isiComment">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quidem.</p>
+                    </div>
+                    <div class="kontenBawah">
+                        <img src="/img/hati hitam.png" alt="" class="like">
+                        <p class="jumlahLike">10</p>
+                        <button class="hapusComment">Delete</button>
+                    </div>
+                </div>
+
+                <div class="boxcomment" id="komen3">
+                    <div class="kontenAtas">
+                        <p class="namaComment">User1</p>
+                        <p class="isiComment">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quidem.</p>
+                    </div>
+                    <div class="kontenBawah">
+                        <img src="/img/hati hitam.png" alt="" class="like">
+                        <p class="jumlahLike">10</p>
+                        <button class="hapusComment">Delete</button>
+                    </div>
+                </div>
+            </div>
+            <div class="boxTambahComment">
+                <h2 class="textComment">Write a Comment</h2>
+                <textarea class="inputComment" rows="4" cols="50" placeholder="Write your comment here..."></textarea>
+                <br>
+                <button class="submitComment">Post Comment</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        const dashboardMenu = document.querySelector('.menuDashboard');
+        const homepageMenu = document.querySelector('.menuHomepage');
+        const mypostMenu = document.querySelector('.menuMyPost');
+        const logout = document.querySelector('.menuLogout p');
+        
+        dashboardMenu.addEventListener('click', () => {
+            window.location.href = 'Users-Dashboard.html';
+        });
+        homepageMenu.addEventListener('click', () => {
+            window.location.href = 'Users-Post.html';
+        });
+        mypostMenu.addEventListener('click', () => {
+            window.location.href = 'Users-MyPost.html';
+        });
+        logout.addEventListener('click', () => {
+            window.location.href = 'Login.html';
+        });
+
+        document.addEventListener("click", function(e){
+            
+            if(e.target.classList.contains("like")){
+
+                let jumlahLike = e.target.nextElementSibling;  // <p class="jumlahLike">
+                let liked = e.target.dataset.liked === "true"; // status like
+
+                if(!liked){
+                    e.target.src = "img/hati merah.png";        // ubah icon jadi merah
+                    jumlahLike.textContent = parseInt(jumlahLike.textContent) + 1;
+                    e.target.dataset.liked = "true";
+                } else {
+                    e.target.src = "img/hati hitam.png";        // kembalikan icon hitam
+                    jumlahLike.textContent = parseInt(jumlahLike.textContent) - 1;
+                    e.target.dataset.liked = "false";
+                }
+            }
+
+            if (e.target.classList.contains("hapusComment")) {
+                e.target.closest(".boxcomment").remove();
+            }
+        });
+
+
+        const submitComment = document.querySelector('.submitComment');
+        submitComment.addEventListener('click', () => {
+            const inputComment = document.querySelector('.inputComment');
+            if (inputComment.value.trim() !== '') {
+                const boxComment = document.querySelector('.boxComment');
+                const newComment = document.createElement('div');
+                newComment.classList.add('boxcomment');
+                newComment.innerHTML = `
+                    <div class="kontenAtas">
+                        <p class="namaComment">New User</p>
+                        <p class="isiComment">${inputComment.value}</p>
+                    </div>
+                    <div class="kontenBawah">
+                        <img src="/img/hati hitam.png" alt="" class="like">
+                        <p class="jumlahLike">0</p>
+                        <button class="hapusComment">Delete</button>
+                    </div>
+                `;
+                boxComment.appendChild(newComment);
+                inputComment.value = '';
+            }
+        });
+    </script>
+</body>
+</html>

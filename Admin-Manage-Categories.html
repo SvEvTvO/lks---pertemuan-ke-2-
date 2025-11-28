@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin</title>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            display: flex;
+        }
+
+        .boxSitebar {
+            width: 220px;
+            background-color: rgb(44, 62, 80);
+            color: white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 0px;
+            box-sizing: border-box;
+            position: fixed;
+        }
+
+        .boxProfil {
+            width: 100%;
+            height: 180px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.111);
+        }
+
+        .gambarProfil {
+            width: 80px;
+            height: 80px;
+            margin: 20px auto 10px auto;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid white;
+        }
+
+        .namaProfil {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .boxMenu {
+            margin-top: 20px;
+            width: 100%;
+            height: 500px;            
+        }
+
+        .listmenu {
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            margin: 0;
+            height: 50px;
+            /* background-color: coral; */
+            justify-content: center;
+            font-size: 15px;
+            padding-left: 20px;
+        }
+
+        .menuLogout {
+            width: 100%;
+            height: 70px;
+            border-top: 1px solid rgba(255, 255, 255, 0.111);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: red;
+        }
+
+        .menuCategories {
+            background-color: #0080ff;
+        }
+
+        .boxUtama {
+            flex-grow: 1;
+            /* padding-left: 20px; */
+            padding-top: 30px;
+            box-sizing: border-box;
+            width: calc(100% - 220px);
+            /* border-bottom: 1px solid #ccc; */
+            margin-left: 220px;
+        }
+        .boxHeader {
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.148);
+            padding-left: 40px;
+            height: 80px;
+        }
+        .boxKiri {
+            float: left;
+        }
+        .boxKanan {
+            float: right;
+            padding-right: 40px;
+        }
+        .createCategory {
+            background-color: #0080ff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .judul {
+            margin: 0;
+            font-size: 26px;
+        }
+        .subjudul {
+            margin-top: 10px;
+            margin-bottom: 30px;
+            font-size: 14px;
+            color: gray;
+        }
+        .boxTabel {
+            width: 90%;
+            margin: 0 auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            /* border-radius: 8px; */
+            overflow: hidden;
+        }
+        .tabelJudul {
+            background-color: #0080ff;
+            color: white;
+            padding: 10px 0;
+        }
+        .tabelJudul th {
+            padding: 12px 15px;
+            text-align: left;
+        }
+        tr {
+            border-bottom: 1px solid #00000029;
+        }
+        .tabelIsi td {
+            padding: 12px 15px;
+        }
+        .editBtn {
+            width: 60px;
+            background-color: #ffcc00;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+        .deleteBtn {
+            width: 70px;
+            background-color: #f44336;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .barisNomer {
+            width: 20px;
+            table-layout: fixed;
+        }
+        .barisNama {
+            width: 300px;
+            table-layout: fixed;
+        }
+        .barisSlug {
+            width: 300px;
+            table-layout: fixed;
+        }
+        .barisAction {
+            /* width: calc(100% - 620px); */
+            width: 700px;
+            table-layout: fixed;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .menuDashboard, .menuCategories , .menuLogout p {
+            cursor: pointer;
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="boxSitebar">
+        <div class="boxProfil">
+            <img src="img/sasuke.png" alt="Gambar Profil" class="gambarProfil">
+            <h3 class="namaProfil">Moch Miftahul</h3>
+        </div>
+        <div class="boxMenu">
+            <div class="menuDashboard listmenu">Dashboard</div>
+            <div class="menuCategories listmenu">Categories</div>
+        </div>
+        <div class="menuLogout">
+            <p>Logout</p>
+        </div>
+    </div>
+
+    <div class="boxUtama">
+        <div class="boxHeader">
+            <div class="boxKiri">
+                <h2 class="judul">Dashboard</h2>
+                <p class="subjudul">overview of post by category</p>
+            </div>
+            <div class="boxKanan">
+                <button class="createCategory">Create Category</button>
+            </div>
+        </div>
+        <div class="boxTabel">
+            <table>
+                <thead class="tabelJudul">
+                    <tr>
+                        <th class="barisNomer">No</th>
+                        <th class="barisNama">Name</th>
+                        <th class="barisSlug">Slug</th>
+                        <th class="barisAction">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody class="tabelIsi">
+                    <tr>    
+                        <td class="barisNomer">1</td>
+                        <td class="barisNama">Technology</td>
+                        <td class="barisSlug">technology</td>
+                        <td class="barisAction">
+                            <button class="editBtn">Edit</button>
+                            <button class="deleteBtn">Delete</button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="barisNomer">2</td>
+                        <td class="barisNama">LifeStyle</td>
+                        <td class="barisSlug">lifestyle</td>
+                        <td class="barisAction">
+                            <button class="editBtn">Edit</button>
+                            <button class="deleteBtn">Delete</button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="barisNomer">3</td>
+                        <td class="barisNama">Business</td>
+                        <td class="barisSlug">business</td>
+                        <td class="barisAction">
+                            <button class="editBtn">Edit</button>
+                            <button class="deleteBtn">Delete</button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="barisNomer">4</td>
+                        <td class="barisNama">Travel</td>
+                        <td class="barisSlug">travel</td>
+                        <td class="barisAction">
+                            <button class="editBtn">Edit</button>
+                            <button class="deleteBtn">Delete</button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="barisNomer">5</td>
+                        <td class="barisNama">Health</td>
+                        <td class="barisSlug">health</td>
+                        <td class="barisAction">
+                            <button class="editBtn">Edit</button>
+                            <button class="deleteBtn">Delete</button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="barisNomer">6</td>
+                        <td class="barisNama">Education</td>
+                        <td class="barisSlug">education</td>
+                        <td class="barisAction">
+                            <button class="editBtn">Edit</button>
+                            <button class="deleteBtn">Delete</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <script>
+        const dashboardMenu = document.querySelector('.menuDashboard');
+        const categoriesMenu = document.querySelector('.menuCategories');
+        dashboardMenu.addEventListener('click', () => {
+            window.location.href = 'Admin-Dashboard.html';
+        });
+        categoriesMenu.addEventListener('click', () => {
+            window.location.href = 'Admin-Manage-Categories.html';
+        });
+
+        const logout = document.querySelector('.menuLogout p');
+        logout.addEventListener('click', () => {
+            window.location.href = 'Login.html';
+        });
+
+        const createCategoryBtn = document.querySelector('.createCategory');
+        createCategoryBtn.addEventListener('click', () => {
+            window.location.href = 'Admin-Create-Categories.html';
+        });
+
+        let categories = JSON.parse(localStorage.getItem('categories')) || [];
+        const daftartabel = document.querySelector('.tabelIsi');
+        
+        categories.forEach((category, index) => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td class="barisNomer">${index + 1}</td>
+                <td class="barisNama">${category.name}</td>
+                <td class="barisSlug">${category.slug}</td>
+                <td class="barisAction">
+                    <button class="editBtn">Edit</button>
+                    <button class="deleteBtn">Delete</button>
+                </td>
+            `;
+            daftartabel.appendChild(row);
+        });
+
+
+        document.addEventListener("click", function(e){
+
+            if(e.target.classList.contains("deleteBtn")){
+
+                let row = e.target.closest("tr");
+                let tabelIndex = row.rowIndex; // Index baris tabel (dimulai dari 1)
+
+                let defaultDataCount = 6; // karena 6 data awal tidak berasal dari localStorage
+                let localIndex = tabelIndex - defaultDataCount - 1;
+
+                if(localIndex >= 0){
+                    // Hapus dari LOCALSTORAGE
+                    categories.splice(localIndex,1);
+                    localStorage.setItem("categories", JSON.stringify(categories));
+                    row.remove(); // langsung hilang TANPA reload 🔥
+                }else{
+                    alert("Data default tidak bisa dihapus!");
+                }
+            }
+
+        });;
+        // const deleteButtons = document.querySelectorAll('.deleteBtn');
+        // deleteButtons.forEach((button, index) => {
+        //     button.addEventListener('click', () => {
+        //         categories.splice(index, 1);
+        //         localStorage.setItem('categories', JSON.stringify(categories));
+        //         window.location.reload();
+        //     });
+        // });
+    </script>
+</body>
+</html>

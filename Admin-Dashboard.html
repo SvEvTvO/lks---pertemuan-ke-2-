@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin</title>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            display: flex;
+        }
+
+        .boxSitebar {
+            width: 220px;
+            background-color: rgb(44, 62, 80);
+            color: white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 0px;
+            box-sizing: border-box;
+            position: fixed;
+        }
+
+        .boxProfil {
+            width: 100%;
+            height: 180px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.111);
+        }
+
+        .gambarProfil {
+            width: 80px;
+            height: 80px;
+            margin: 20px auto 10px auto;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid white;
+        }
+
+        .namaProfil {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .boxMenu {
+            margin-top: 20px;
+            width: 100%;
+            height: 500px;            
+        }
+
+        .listmenu {
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            margin: 0;
+            height: 50px;
+            /* background-color: coral; */
+            justify-content: center;
+            font-size: 15px;
+            padding-left: 20px;
+        }
+
+        .menuLogout {
+            width: 100%;
+            height: 70px;
+            border-top: 1px solid rgba(255, 255, 255, 0.111);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: red;
+        }
+
+        .menuDashboard {
+            background-color: #0080ff;
+        }
+
+        .boxUtama {
+            flex-grow: 1;
+            /* padding-left: 20px; */
+            padding-top: 30px;
+            box-sizing: border-box;
+            width: calc(100% - 220px);
+            /* border-bottom: 1px solid #ccc; */
+            margin-left: 220px;
+        }
+        .boxHeader {
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.148);
+            padding-left: 40px;
+        }
+        .judul {
+            margin: 0;
+            font-size: 26px;
+        }
+        .subjudul {
+            margin-top: 10px;
+            margin-bottom: 30px;
+            font-size: 14px;
+            color: gray;
+        }
+
+        .boxKontenAtas {
+            display: flex;
+            padding-left: 40px;
+            margin-bottom: 30px;
+        }
+
+        .boxTotalPost {
+            width: 200px;
+            height: 200px;
+            background-color: white;
+            border: 1px solid #0000001e;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        .totalPost {
+            margin: 0;
+            font-size: 48px;
+            color: #0080ff;
+            margin-bottom: 10px;
+        }
+        .labelTotalPost {
+            margin: 0;
+            font-size: 16px;
+            color: gray;
+        }
+
+        .boxUtamaKategori {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding-left: 40px;
+        }
+        .boxKategori {
+            width: 250px;
+            height: 200px;
+            background-color: white;
+            border: 1px solid #0000001e;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0px;
+        }
+        
+        .kotak {
+            width: 17px;
+            height: 17px;
+            background-color: gray;
+            margin-bottom: 2px;
+        }
+
+
+        .kategoriAtas {
+            width: 100%;
+            height: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        .kategoriBawah {
+            text-align: center;
+        }
+        
+        .namaKategori {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .kategoriBawah {
+            margin-top: 15px;
+        }
+
+        .totalKategori {
+            margin: 0;
+            font-size: 36px;
+            color:black;
+            margin-bottom: 10px;
+        }
+
+        .labelKategori {
+            margin: 0;
+            font-size: 14px;
+            color: gray;
+        }
+
+        #Technology #kotak1 {
+            background-color: #0080ff;
+        }
+        #LifeStyle #kotak2 {
+            background-color: #00b822;
+        }
+        #Business #kotak3 {
+            background-color: #ffd633;
+        }
+        #Travel #kotak4 {
+            background-color: #2a8cb3;
+        }
+        #Health #kotak5 {
+            background-color: #e11b25;
+        }
+        #Education #kotak6 {
+            background-color: #600dcb;
+        }
+
+        .menuDashboard, .menuCategories , .menuLogout p {
+            cursor: pointer;
+        }
+
+        .boxanimate:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.389);
+        }
+
+        .boxanimate:not(:hover) {
+            transform: translateY(0);
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="boxSitebar">
+        <div class="boxProfil">
+            <img src="img/sasuke.png" alt="Gambar Profil" class="gambarProfil">
+            <h3 class="namaProfil">Moch Miftahul</h3>
+        </div>
+        <div class="boxMenu">
+            <div class="menuDashboard listmenu">Dashboard</div>
+            <div class="menuCategories listmenu">Categories</div>
+        </div>
+        <div class="menuLogout">
+            <p>Logout</p>
+        </div>
+    </div>
+
+    <div class="boxUtama">
+        <div class="boxHeader">
+            <h2 class="judul">Dashboard</h2>
+            <p class="subjudul">overview of post by category</p>
+        </div>
+
+        <div class="boxKontenAtas">
+            <div class="boxTotalPost boxanimate">
+                <h1 class="totalPost">54</h1>
+                <p class="labelTotalPost">Total Posts</p>
+            </div>
+        </div>
+        
+        <div class="boxUtamaKategori">
+            <div class="boxKategori boxanimate" id="Technology">
+                <div class="kategoriAtas">
+                    <div class="kotak" id="kotak1"></div>
+                    <p class="namaKategori">Technology</p>
+                </div>
+                <div class="kategoriBawah boxanimate">
+                    <h2 class="totalKategori">15</h2>
+                    <p class="labelKategori">Posts</p>
+                </div>
+            </div>
+            <div class="boxKategori boxanimate" id="LifeStyle">
+                <div class="kategoriAtas">
+                    <div class="kotak" id="kotak2"></div>
+                    <p class="namaKategori">LifeStyle</p>
+                </div>
+                <div class="kategoriBawah boxanimate">
+                    <h2 class="totalKategori">8</h2>
+                    <p class="labelKategori">Posts</p>
+                </div>
+            </div>
+            <div class="boxKategori boxanimate" id="Business">
+                <div class="kategoriAtas">
+                    <div class="kotak" id="kotak3"></div>
+                    <p class="namaKategori">Business</p>
+                </div>
+                <div class="kategoriBawah boxanimate">
+                    <h2 class="totalKategori">12</h2>
+                    <p class="labelKategori">Posts</p>
+                </div>
+            </div>
+            <div class="boxKategori boxanimate" id="Travel">
+                <div class="kategoriAtas">
+                    <div class="kotak" id="kotak4"></div>
+                    <p class="namaKategori">Travel</p>
+                </div>
+                <div class="kategoriBawah boxanimate">
+                    <h2 class="totalKategori">6</h2>
+                    <p class="labelKategori">Posts</p>
+                </div>
+            </div>
+            <div class="boxKategori boxanimate" id="Health">
+                <div class="kategoriAtas">
+                    <div class="kotak" id="kotak5"></div>
+                    <p class="namaKategori">Health</p>
+                </div>
+                <div class="kategoriBawah boxanimate">
+                    <h2 class="totalKategori">4</h2>
+                    <p class="labelKategori">Posts</p>
+                </div>
+            </div>
+            <div class="boxKategori boxanimate" id="Education">
+                <div class="kategoriAtas">
+                    <div class="kotak" id="kotak6"></div>
+                    <p class="namaKategori">Education</p>
+                </div>
+                <div class="kategoriBawah boxanimate">
+                    <h2 class="totalKategori">9</h2>
+                    <p class="labelKategori">Posts</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <script>
+        const dashboardMenu = document.querySelector('.menuDashboard');
+        const categoriesMenu = document.querySelector('.menuCategories');
+        dashboardMenu.addEventListener('click', () => {
+            window.location.href = 'Admin-Dashboard.html';
+        });
+        categoriesMenu.addEventListener('click', () => {
+            window.location.href = 'Admin-Manage-Categories.html';
+        });
+
+        const logout = document.querySelector('.menuLogout p');
+        logout.addEventListener('click', () => {
+            window.location.href = 'Login.html';
+        });
+
+    </script>
+</body>
+</html>

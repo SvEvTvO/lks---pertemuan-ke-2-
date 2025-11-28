@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;                   /* Full viewport height  adalah tinggi viewport penuh */
+            margin: 0;
+        }
+        .kontainer {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 260px;
+            height: 310px;
+        }
+        .boxJudul {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+        .judul {
+            margin: 0;
+            font-size: 24px;
+        }
+        .subjudul {
+            margin: 15px 0 0;
+            color: #666;
+            font-size: 13px;
+        }
+        .boxEmail, .boxPassword {
+            margin-bottom: 20px;
+        }
+        .emailName, .passwordName {
+            margin: 0 0 10px;
+            font-size: 12px;
+        }
+        .textEmail, .textPassword {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .boxTombol {
+            text-align: center;
+        }
+        .tombolLogin {
+            width: 100%;
+            background-color: #0080ff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .tombolLogin:hover {
+            background-color: #218838;
+        }
+        .boxRegister {
+            text-align: center;
+            margin-top: 25px;
+        }
+        .registerText {
+            font-size: 12px;
+        }
+        .registerLink {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .registerLink:hover {
+            text-decoration: underline;
+        }
+         .eror {
+            color: red;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="kontainer">
+        <div class="boxUtama">
+            <div class="boxJudul">
+                <h2 class="judul">Welcome Back</h2>
+                <p class="subjudul">Login to your Blog CMS account</p>
+            </div>
+            <div class="boxEmail">
+                <h3 class="emailName">Email</h3>
+                <input type="text" class="textEmail" placeholder="Enter your email">
+                <p class="eror"></p>
+            </div>
+            <div class="boxPassword">
+                <h3 class="passwordName">Password</h3>
+                <input type="password" class="textPassword" placeholder="Enter your password">
+                <p class="eror"></p>
+            </div>
+            <div class="boxTombol">
+                <button class="tombolLogin">Login</button>
+            </div>
+            <div class="boxRegister">
+                <p class="registerText">Don't have an account? <a href="Regristrasi.html" class="registerLink">Register here</a></p>
+        </div>
+    </div>
+
+    <script>
+        const email = document.querySelector('.textEmail');
+        const password = document.querySelector('.textPassword');
+        const tombolLogin = document.querySelector('.tombolLogin');
+        const erorEmail = document.querySelector('.boxEmail .eror');
+        const erorPassword = document.querySelector('.boxPassword .eror');
+        tombolLogin.addEventListener('click', function() {
+            let valid = true;
+
+            // Reset error messages
+            erorEmail.textContent = '';
+            erorPassword.textContent = '';
+
+            // Validate email
+            if (email.value.trim() === '') {
+                erorEmail.textContent = 'Email is required.';
+                valid = false;
+            } else if (!/\S+@\S+\.\S+/.test(email.value)) { // Simple email format check
+                erorEmail.textContent = 'Please enter a valid email address.';
+                valid = false;
+            }
+
+            // Validate password
+            if (password.value.trim() === '') {
+                erorPassword.textContent = 'Password is required.';
+                valid = false;
+            }
+
+            if (valid) {
+                if (email.value === 'admin@gmail.com' && password.value === 'admin123') {
+                    // Redirect to Admin Dashboard
+                    window.location.href = 'Admin-Dashboard.html';
+                    return;
+                }
+                // Proceed with form submission or further processing
+                window.location.href = 'Users-Dashboard.html'; // Redirect to dashboard
+            }
+        });
+    </script>
+</body>
+</html>

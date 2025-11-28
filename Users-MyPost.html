@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin</title>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            display: flex;
+        }
+
+        .boxSitebar {
+            width: 220px;
+            background-color: rgb(44, 62, 80);
+            color: white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 0px;
+            box-sizing: border-box;
+            position: fixed;
+        }
+
+        .boxProfil {
+            width: 100%;
+            height: 180px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.111);
+        }
+
+        .gambarProfil {
+            width: 80px;
+            height: 80px;
+            margin: 20px auto 10px auto;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid white;
+        }
+
+        .namaProfil {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .boxMenu {
+            margin-top: 20px;
+            width: 100%;
+            height: 500px;            
+        }
+
+        .listmenu {
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            margin: 0;
+            height: 50px;
+            /* background-color: coral; */
+            justify-content: center;
+            font-size: 15px;
+            padding-left: 20px;
+        }
+
+        .menuLogout {
+            width: 100%;
+            height: 70px;
+            border-top: 1px solid rgba(255, 255, 255, 0.111);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: red;
+        }
+
+        .menuMyPost {
+            background-color: #0080ff;
+        }
+
+        .boxUtama {
+            flex-grow: 1;
+            /* padding-left: 20px; */
+            padding-top: 30px;
+            box-sizing: border-box;
+            width: calc(100% - 220px);
+            margin-left: 220px;
+        }
+        .boxHeader {
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.148);
+            padding-left: 40px;
+        }
+        .judul {
+            margin: 0;
+            font-size: 26px;
+            margin-bottom: 30px;
+        }
+        .boxKonten {
+            width: 90%;
+            margin: 0 auto;
+        }
+        .boxtitle, .boxkategori, .bonxContent {
+            margin-bottom: 20px;
+        }
+        .boxTombol {
+            margin-top: 20px;
+        }
+        .labelTitle, .labelKategori, .labelContent {
+            font-size: 14px;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .textTitle, .selectKategori, .textContent {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .textContent {
+            height: 200px;
+            resize: vertical;
+        }
+        .tombolSubmit {
+            background-color: #0080ff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        .tombolCancel {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .eror {
+            color: red;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        .menuDashboard, .menuHomepage , .menuMyPost , .menuLogout p {
+            cursor: pointer;
+        }
+
+
+
+    </style>
+</head>
+<body>
+    <div class="boxSitebar">
+        <div class="boxProfil">
+            <img src="img/sasuke.png" alt="Gambar Profil" class="gambarProfil">
+            <h3 class="namaProfil">Moch Miftahul</h3>
+        </div>
+        <div class="boxMenu">
+            <div class="menuDashboard listmenu">Dashboard</div>
+            <div class="menuHomepage listmenu">Homepage</div>
+            <div class="menuMyPost listmenu">My Post</div>
+        </div>
+        <div class="menuLogout">
+            <p>Logout</p>
+        </div>
+    </div>
+
+    <div class="boxUtama">
+        <div class="boxHeader">
+            <h2 class="judul">Create New Post</h2>
+        </div>
+        <div class="boxKonten">
+            <div class="boxtitle">
+                <p class="labelTitle">Post Title</p>
+                <input type="text" class="textTitle" placeholder="Enter Post Title">
+                <p class="eror"></p>
+            </div>
+            <div class="boxkategori">
+                <p class="labelKategori">Category</p>
+                <select class="selectKategori">
+                    <option value="pilihan">Select Category</option>
+                    <option value="technology">Technology</option>
+                    <option value="lifestyle">Lifestyle</option>
+                    <option value="business">Business</option>
+                    <option value="travel">Travel</option>
+                    <option value="health">Health</option>
+                    <option value="education">Education</option>
+                </select>
+                <p class="eror"></p>
+            </div>
+            <div class="bonxContent">
+                <p class="labelContent">Content</p>
+                <textarea class="textContent" placeholder="Write your content here..."></textarea>
+                <p class="eror"></p>
+            </div>
+            <div class="boxTombol">
+                <button class="tombolSubmit">Publish Post</button>
+                <button class="tombolCancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        const dashboardMenu = document.querySelector('.menuDashboard');
+        const homepageMenu = document.querySelector('.menuHomepage');
+        const mypostMenu = document.querySelector('.menuMyPost');
+        dashboardMenu.addEventListener('click', () => {
+            window.location.href = 'Users-Dashboard.html';
+        });
+        homepageMenu.addEventListener('click', () => {
+            window.location.href = 'Users-Post.html';
+        });
+        mypostMenu.addEventListener('click', () => {
+            window.location.href = 'Users-MyPost.html';
+        });
+
+        const erorJudul = document.querySelector('.boxtitle .eror');
+        const erorKategori = document.querySelector('.boxkategori .eror');
+        const erorContent = document.querySelector('.bonxContent .eror');
+
+        const logout = document.querySelector('.menuLogout p');
+        logout.addEventListener('click', () => {
+            window.location.href = 'Login.html';
+        });
+
+        const Cancel = document.querySelector('.tombolCancel');
+        Cancel.addEventListener('click', () => {
+            window.location.href = 'Users-Dashboard.html';
+        });
+
+        let Judul = document.querySelector('.textTitle');
+        let Kategori = document.querySelector('.selectKategori');
+        let Content = document.querySelector('.textContent');
+        let tombolSubmit = document.querySelector('.tombolSubmit');
+        tombolSubmit.addEventListener('click', function() {
+            let valid = true;
+            let nomerurut = 8;
+            // Reset error messages
+            erorJudul.textContent = '';
+            erorKategori.textContent = '';
+            erorContent.textContent = '';
+
+            // Validate email
+            if (Judul.value.trim() === '') {
+                erorJudul.textContent = 'Post Title is required.';
+                valid = false;
+            } 
+            if (Kategori.value === 'pilihan') {
+                erorKategori.textContent = 'Please select a category.';
+                valid = false;
+            }
+            if (Content.value.trim() === '') {
+                erorContent.textContent = 'Content is required.';
+                valid = false;
+            }
+            if (valid) {
+
+                let artikelBaru = {
+                    title: Judul.value,
+                    category: Kategori.value,
+                    content: Content.value,
+                    id: nomerurut++
+                };
+
+                let daftarArtikel = JSON.parse(localStorage.getItem('daftarArtikel')) || [];
+                daftarArtikel.push(artikelBaru);
+                localStorage.setItem('daftarArtikel', JSON.stringify(daftarArtikel));   
+
+               alert('postinganmu berhasil!');
+               window.location.href = 'Users-Dashboard.html';
+            }
+        });
+    </script>
+</body>
+</html>

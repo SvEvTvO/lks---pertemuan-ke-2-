@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin</title>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            display: flex;
+        }
+
+        .boxSitebar {
+            width: 220px;
+            background-color: rgb(44, 62, 80);
+            color: white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 0px;
+            box-sizing: border-box;
+            position: fixed;
+        }
+
+        .boxProfil {
+            width: 100%;
+            height: 180px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.111);
+        }
+
+        .gambarProfil {
+            width: 80px;
+            height: 80px;
+            margin: 20px auto 10px auto;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid white;
+        }
+
+        .namaProfil {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .boxMenu {
+            margin-top: 20px;
+            width: 100%;
+            height: 500px;            
+        }
+
+        .listmenu {
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            margin: 0;
+            height: 50px;
+            /* background-color: coral; */
+            justify-content: center;
+            font-size: 15px;
+            padding-left: 20px;
+        }
+
+        .menuLogout {
+            width: 100%;
+            height: 70px;
+            border-top: 1px solid rgba(255, 255, 255, 0.111);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: red;
+        }
+
+        /* .menuDashboard {
+            background-color: #0080ff;
+        } */
+
+        .boxUtama {
+            flex-grow: 1;
+            /* padding-left: 20px; */
+            padding-top: 30px;
+            box-sizing: border-box;
+            width: calc(100% - 220px);
+            margin-left: 220px;
+        }
+        .boxHeader {
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.148);
+            padding-left: 40px;
+        }
+        .judul {
+            margin: 0;
+            font-size: 26px;
+            margin-bottom: 30px;
+        }
+
+        .boxContent {
+            width: 100%;
+            padding-left: 40px;
+            box-sizing: border-box;
+        }
+        .boxCategoryName, .boxSlug {
+            margin-bottom: 20px;
+        }
+        .labelCategoryName, .labelSlug {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        .inputCategoryName, .inputSlug {
+            width: 50%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .deskripsiSlug {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        .tombol {
+            margin-top: 20px;
+        }
+        .tombolSubmit, .tombolCancel {
+            background-color: #0080ff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 10px;
+        }
+        .tombolCancel {
+            background-color: gray;
+        }
+
+        .menuDashboard , .menuCategories , .menuLogout p {
+            cursor: pointer;
+        }
+        .eror {
+            color: red;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="boxSitebar">
+        <div class="boxProfil">
+            <img src="img/sasuke.png" alt="Gambar Profil" class="gambarProfil">
+            <h3 class="namaProfil">Moch Miftahul</h3>
+        </div>
+        <div class="boxMenu">
+            <div class="menuDashboard listmenu">Dashboard</div>
+            <div class="menuCategories listmenu">Categories</div>
+        </div>
+        <div class="menuLogout">
+            <p>Logout</p>
+        </div>
+    </div>
+
+    <div class="boxUtama">
+        <div class="boxHeader">
+        <h2 class="judul">Create Category</h2>
+    </div>
+
+        <div class="boxContent">
+            <div class="boxCategoryName">
+                <p class="labelCategoryName">Category Name</p>
+                <input type="text" class="inputCategoryName" placeholder="Enter category name">
+                <p class="eror"></p>
+            </div>
+            <div class="boxSlug">
+                <p class="labelSlug">Slug</p>
+                <input type="text" class="inputSlug" placeholder="Enter slug">
+                <p class="deskripsiSlug"></p>
+            </div>
+            <div class="tombol">
+                <button class="tombolSubmit">Create Category</button>
+                <button class="tombolCancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        const dashboardMenu = document.querySelector('.menuDashboard');
+        const categoriesMenu = document.querySelector('.menuCategories');
+        dashboardMenu.addEventListener('click', () => {
+            window.location.href = 'Admin-Dashboard.html';
+        });
+        categoriesMenu.addEventListener('click', () => {
+            window.location.href = 'Admin-Manage-Categories.html';
+        });
+
+        const logout = document.querySelector('.menuLogout p');
+        logout.addEventListener('click', () => {
+            window.location.href = 'Login.html';
+        });
+
+        const erorCategoryName = document.querySelector('.boxCategoryName .eror');
+        const deskripsiSlug = document.querySelector('.deskripsiSlug');
+        
+        let namaCategory = document.querySelector('.inputCategoryName');
+        let slugCategory = document.querySelector('.inputSlug');
+        let tombolSubmit = document.querySelector('.tombolSubmit');
+        let tombolCancel = document.querySelector('.tombolCancel');
+        let nomer = 6;
+
+
+        tombolSubmit.addEventListener('click', () => {
+            let valid = true;
+
+            erorCategoryName.textContent = '';
+            deskripsiSlug.textContent = '';
+
+            if (namaCategory.value.trim() === '') {
+                erorCategoryName.textContent = 'Category Name is required.';
+                valid = false;
+            }
+            if (slugCategory.value.trim() === '') {
+                deskripsiSlug.textContent = 'Slug is required.';
+                valid = false;
+            }
+            if (valid) {
+
+                let kategoribaru = {
+                    name: namaCategory.value,
+                    slug: slugCategory.value,
+                    index: nomer++
+                };
+
+                let categories = JSON.parse(localStorage.getItem('categories')) || [];
+                categories.push(kategoribaru);
+                localStorage.setItem('categories', JSON.stringify(categories));
+
+
+                alert('Category "' + namaCategory.value + '" created successfully!');
+                window.location.href = 'Admin-Manage-Categories.html';
+               
+            }
+        });
+        tombolCancel.addEventListener('click', () => {
+            namaCategory.value = '';
+            slugCategory.value = '';
+
+            
+        });
+    </script>
+</body>
+</html>
